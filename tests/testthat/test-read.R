@@ -152,6 +152,24 @@ test_that("read_parquet_dataset() reads files with different columns", {
   )
 })
 
+test_that("read_parquet_*() do not auto-materialize small inputs", {
+  gc() # Force any previous connection to be dropped to avoid "View with name X already exists"-errors during tests
+  year <- "2020"
+  parquet_file <- fs::dir_ls(fs::path(
+    output_dir,
+    "bef",
+    glue::glue("year={year}")
+  ))
+
+  file_tbl <- read_parquet_file(parquet_file)
+  dataset_tbl <- read_parquet_dataset(output_dir)
+
+  expect_error(nrow(file_tbl), regexp = "Materialization is disabled")
+  expect_error(nrow(dataset_tbl), regexp = "Materialization is disabled")
+  expect_gt(nrow(dplyr::collect(file_tbl)), 0)
+  expect_gt(nrow(dplyr::collect(dataset_tbl)), 0)
+})
+
 # Test read_register() ---------------------------------------------------------
 
 test_that("read in a register", {
