@@ -108,6 +108,15 @@ test_that("convert() partitions by year based on file name", {
   )
 })
 
+test_that("convert() removes trailing underscores from register name", {
+  output <- convert(
+    path = sas_paths$output_path[2], # bef1999_1
+    output_dir = fs::path_temp()
+  )
+
+  expect_true(stringr::str_ends(dirname(output$output_path), "bef/year=1999"))
+})
+
 test_that("convert() creates expected n parts when chunk_size < nrow", {
   chunks_path <- fs::path_temp("chunks_path")
   chunk_size <- 10000L
