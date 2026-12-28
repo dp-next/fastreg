@@ -7,6 +7,8 @@ navbar:
     articles:
       text: Vignettes
       menu:
+        - text: Background on the Parquet output
+          href: articles/background.html
         - text: Design
           href: articles/design.html
 
