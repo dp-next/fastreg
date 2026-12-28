@@ -24,7 +24,7 @@ yearly snapshots (e.g., `bef2020.sas7bdat` and `bef2021.sas7bdat`).
 
 ::: callout-note
 We use package prefixes (`fastreg::`) throughout the documentation
-rather than `library()` calls, to make the package origin of each
+rather than `library()` calls to make the package origin of each
 function explicit and avoid naming conflicts.
 :::
 
