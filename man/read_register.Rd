@@ -22,3 +22,10 @@ Parquet datasets (those that are partitioned with the pattern \verb{year=}). If
 this function doesn't work, use \code{\link[=read_parquet_dataset]{read_parquet_dataset()}} or
 \code{\link[=read_parquet_file]{read_parquet_file()}} instead.
 }
+\details{
+Data is never loaded into memory automatically (it uses the duckplyr
+prudence level \code{"stingy"}). Use \code{\link[dplyr:collect]{dplyr::collect()}} to explicitly load the
+data into memory, ideally after filtering and selecting what you need. Until
+then, accessing the data directly (e.g., with \code{nrow()}) or using operations
+that DuckDB doesn't support will give an error.
+}

@@ -21,6 +21,13 @@ A DuckDB table.
 This is useful when the \code{\link[=read_register]{read_register()}} incorrectly guesses or can't find
 the register.
 }
+\details{
+Data is never loaded into memory automatically (it uses the duckplyr
+prudence level \code{"stingy"}). Use \code{\link[dplyr:collect]{dplyr::collect()}} to explicitly load the
+data into memory, ideally after filtering and selecting what you need. Until
+then, accessing the data directly (e.g., with \code{nrow()}) or using operations
+that DuckDB doesn't support will give an error.
+}
 \section{Functions}{
 \itemize{
 \item \code{read_parquet_dataset()}: Reads a Parquet partitioned directory.
