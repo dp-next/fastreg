@@ -58,7 +58,7 @@ read_parquet_dataset <- function(path) {
   assert_directory_not_empty(path)
   path |>
     duckplyr::read_parquet_duckdb(
-      prudence = "thrifty",
+      prudence = "stingy",
       options = list(
         union_by_name = TRUE,
         hive_partitioning = TRUE
@@ -74,7 +74,7 @@ read_parquet_file <- function(path) {
   assert_is_parquet(path)
   path |>
     duckplyr::read_parquet_duckdb(
-      prudence = "thrifty"
+      prudence = "stingy"
     )
 }
 
