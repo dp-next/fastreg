@@ -77,7 +77,7 @@ test_that("print_log_row_count() includes SAS file names (no ext) in table rows"
 test_that("print_log_row_count() renders row count values in output", {
   expect_match(
     log_row_count,
-    "1000",
+    "1,000",
     all = FALSE,
     fixed = TRUE
   )
