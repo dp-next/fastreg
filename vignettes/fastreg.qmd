@@ -344,5 +344,5 @@ arrow::open_dataset(large_csv_path, format = "csv") |>
 ```
 
 To follow the default Parquet partitioning name, use
-`"year=__HIVE_DEFAULT_PARTIION__"` if the file doesn't contain a year in
-the name.
+`"year=__HIVE_DEFAULT_PARTITION__"` if the file doesn't contain a year
+in the name.
