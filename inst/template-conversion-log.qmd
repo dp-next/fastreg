@@ -55,6 +55,12 @@ for (register in unique(conversion_log$register_name)) {
 
   cat("## ", register, "\n\n")
 
+  cat(
+    "\n\nTotal number of rows converted for this register: ",
+    format(sum(register_log$row_count), big.mark = ",", scientific=FALSE),
+     "\n\n"
+  )
+
   register_log |>
     fastreg::print_log_row_count() |>
     fastreg::print_log_schema()
