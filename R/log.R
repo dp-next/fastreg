@@ -22,7 +22,8 @@ print_log_row_count <- function(log) {
     })) |>
     dplyr::select("input_path", "output_path", "row_count") |>
     knitr::kable(
-      col.names = c("Input (.sas7bdat)", "Output (.parquet)", "Row count")
+      col.names = c("Input (.sas7bdat)", "Output (.parquet)", "Row count"),
+      format.args = list(big.mark = ",", scientific = FALSE)
     ) |>
     print()
 
