@@ -137,7 +137,7 @@ fastreg::convert(
 ```
 
 `convert()` reads files in chunks (to be able to handle
-larger-than-memory data) with a default of reading 1 million rows,
+larger-than-memory data) with a default of reading 10 million rows,
 extracts 4-digit years from filenames for partitioning, and lowercases
 column names. See `?convert` for more details.
 
