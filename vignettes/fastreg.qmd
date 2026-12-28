@@ -28,21 +28,8 @@ rather than `library()` calls, to make the package origin of each
 function explicit and avoid naming conflicts.
 :::
 
-## Why Parquet?
-
-[Parquet](https://parquet.apache.org/) is a columnar storage file format
-optimised for analytical workloads. Compared to
-[SAS](https://fileinfo.com/extension/sas7bdat) files (and row-based
-formats like CSV), Parquet offers:
-
-- **Smaller file size**: Efficient compression significantly reduces
-  disk space, especially for large datasets.
-- **Faster queries**: The columnar layout speeds up analytical queries
-  that only need a subset of columns.
-- **Wide tool support**: Parquet is supported across data processing
-  frameworks in [R](https://www.r-project.org/),
-  [Python](https://www.python.org/), and beyond, making it easy to
-  integrate into modern workflows.
+For why fastreg uses Parquet and partitions by year, see
+[Background on the Parquet output](background.html).
 
 ## Configuring paths
 
@@ -123,11 +110,14 @@ rawdata_dir |>
 ## Converting a single file
 
 Converting one file from SAS to Parquet in fastreg isn't a simple change
-of file extension. We make use of Parquet's Hive partitioning to
-organise the output by year, for easier querying and management. So the
-output Parquet file is written to a subdirectory named after the year
-extracted from the file name. Use the `convert()` function to convert a
-single SAS file to a year-partitioned Parquet format:
+of file extension. The output is partitioned by year, and both the
+register name and the year are taken from the file name (e.g.,
+`bef2020.sas7bdat` -> `bef/year=2020/`). Check that your files follow
+the [expected naming](background.html#sec-file-names) before converting
+them.
+
+Use the `convert()` function to convert a single SAS file to a
+year-partitioned Parquet format:
 
 ```{r convert-file}
 fastreg::convert(
