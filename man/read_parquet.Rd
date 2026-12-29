@@ -22,11 +22,11 @@ This is useful when the \code{\link[=read_register]{read_register()}} incorrectl
 the register.
 }
 \details{
-Data is never loaded into memory automatically (it uses the duckplyr
-prudence level \code{"stingy"}). Use \code{\link[dplyr:collect]{dplyr::collect()}} to explicitly load the
-data into memory, ideally after filtering and selecting what you need. Until
-then, accessing the data directly (e.g., with \code{nrow()}) or using operations
-that DuckDB doesn't support will give an error.
+Data is never loaded into memory automatically. If you need it in memory
+after filtering and selecting what you need, e.g., to use \code{nrow()}, \code{$}, or
+other operations that DuckDB doesn't support, load it with
+\code{\link[dplyr:collect]{dplyr::collect()}}. Otherwise, these will give an error, since the data is a
+"stingy" duckplyr data frame.
 }
 \section{Functions}{
 \itemize{
