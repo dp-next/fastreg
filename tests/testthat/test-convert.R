@@ -1,6 +1,5 @@
 # Setup ------------------------------------------------------------------------
 
-# n = 11000 to test chunking logic.
 bef_list <- simulate_registers_with_paths(
   "bef",
   years = c("", "1999_1", "1999_2", "2020")
@@ -120,26 +119,20 @@ test_that("convert() removes trailing underscores from register name", {
   expect_true(stringr::str_ends(dirname(output$output_path), "bef/year=1999"))
 })
 
-test_that("convert() creates expected n parts when chunk_size < nrow", {
-  chunks_path <- fs::path_temp("chunks_path")
-  chunk_size <- 10000L
-  sas_file <- sas_paths$output_path[1]
+test_that("convert() splits files with more rows than chunk_size into parts", {
+  sas_path <- simulate_registers_with_paths("bef", years = "2021", n = 11000) |>
+    purrr::pwalk(write_to_sas) |>
+    dplyr::pull("output_path")
 
-  convert(
-    path = sas_file,
-    output_dir = chunks_path,
-    chunk_size = chunk_size
+  result <- convert(
+    path = sas_path,
+    output_dir = fs::path_temp("chunks_path"),
+    chunk_size = 10000L
   )
 
-  n_expected <- ceiling(nrow(haven::read_sas(sas_file)) / chunk_size)
-  n_actual <- length(fs::dir_ls(
-    chunks_path,
-    recurse = TRUE,
-    type = "file"
-  ))
-  expect_equal(n_actual, n_expected)
+  expect_equal(result$row_count, c(10000, 1000))
+  expect_true(all(fs::file_exists(result$output_path)))
 })
-
 
 test_that("convert()'s skip doesn't become NA when passing the 32-bit integer limit", {
   chunk_size <- 1073741824L # Two chunks exceed 32 bit integer max (2,147,483,647).
