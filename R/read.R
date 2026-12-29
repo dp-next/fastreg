@@ -18,7 +18,6 @@
 #'   [list_parquet_datasets()].
 #'
 #' @returns A DuckDB table.
-#'f
 #' @export
 read_register <- function(
   name
