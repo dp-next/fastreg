@@ -4,10 +4,15 @@
 # Setup:
 #
 # 1. Set `sas_paths` and `output_dir` under "Configuration" below.
-# 2. Run `targets::tar_make()` (in the same directory) to convert
-#    registers to Parquet.
+# 2. From this directory, run `targets::tar_make()` in the Console to convert
+#    registers to Parquet. Use `targets::tar_make(reporter = "timestamp")` for
+#    printing timestamped progress.
 #
-# Note: The main benefit of targets is parallel conversion across workers.
+# Note: The main benefit of targets is parallel conversion across workers. Each
+# worker holds a chunk of rows in memory, so registers with many columns or long
+# strings can use a lot of memory. To reduce memory usage, lower `workers` or
+# add a smaller `chunk_size` (default: 10 million rows) to the `convert()` call
+# in the `conversion_log` target below.
 #
 # For more information on targets, see https://books.ropensci.org/targets/
 
@@ -19,8 +24,8 @@ library(tarchetypes)
 config <- list(
   # Paths to SAS files
   sas_paths = fastreg::list_sas_files("/path/to/sas/directory"),
-  # Path to output Parquet files in. Parquet files will be located in
-  # subdirectories of this directory.
+  # Path to output directory. Must be empty or not exist yet. Parquet files will
+  # be located in subdirectories of this directory.
   output_dir = "/path/to/output/directory"
 )
 
@@ -29,9 +34,8 @@ config <- list(
 tar_option_set(
   packages = c("fs", "fastreg"),
   format = "qs",
-  # Set controller with max 10 workers run as local R processes, launching
-  # when there's work to do and exiting after 60 seconds if there's no task to
-  # run.
+  # Run up to 10 workers as local R processes, launched when needed and closed
+  # after 60 seconds idle.
   # NOTE: 10 workers might be too many for some systems.
   controller = crew::crew_controller_local(
     workers = 10,
@@ -40,9 +44,8 @@ tar_option_set(
   # Delegate data management to the parallel crew workers.
   storage = "worker",
   retrieval = "worker",
-
-  # Remove data from the R environment as soon as it's no longer needed. But
-  # computer memory is not freed until garbage collection is run.
+  # Drop data from the R environment as soon as it's no longer needed. The
+  # memory itself is only freed at garbage collection (see below).
   memory = "transient",
   # Run gc() every 10th active target, both locally and on each parallel worker.
   garbage_collection = 10
@@ -57,7 +60,7 @@ list(
   ),
 
   # Stop the pipeline if the output directory isn't empty to avoid duplicating
-  # data from a previous conversion. Create it, if it doesn't exist.
+  # data from a previous conversion. Create it if it doesn't exist.
   tar_target(
     name = output_dir,
     command = {
@@ -85,12 +88,12 @@ list(
     name = conversion_log,
     command = convert(path = sas_paths, output_dir = output_dir),
     pattern = map(sas_paths),
-    # mode = "always" is required because the target `output_dir` returns the
-    # same path string on every run. Otherwise, targets would consider this
-    # target up-to-date and skip it despite the output directory having been
-    # cleaned.
+    # Always run: `output_dir` returns the same path every time, so targets
+    # would otherwise skip this target even if the output directory had been
+    # emptied.
     cue = tar_cue(mode = "always")
   ),
+  # Render the conversion log to a timestamped PDF.
   tar_quarto(
     name = log,
     path = "conversion-log.qmd",
