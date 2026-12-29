@@ -42,11 +42,9 @@ Some advantages of this are:
   time and then combined. With the Hive partitioning, all years are read
   together, and `year` is added as a column from the directory names.
 
-However, partitioning by year doesn't speed up queries that only filter
-on other columns. It also depends on the file name: If a file doesn't
-have a year in its name, it's put in the default partition,
-`year=__HIVE_DEFAULT_PARTITION__`. Since the advantages outweigh the
-disadvantages, we decided to partition by year.
+However, partitioning by year depends on the file name: If a file
+doesn't have a year in its name, it's put in the default partition,
+`year=__HIVE_DEFAULT_PARTITION__`.
 
 ## How file names determine the output {#sec-file-names}
 
