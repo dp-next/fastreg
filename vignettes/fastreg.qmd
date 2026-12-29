@@ -221,7 +221,7 @@ fastreg::list_sas_files(rawdata_dir) |>
   })
 ```
 
-The pipeline will find all SAS files from `input_dir` and convert each
+The pipeline will find all SAS files from `sas_paths` and convert each
 file into a Parquet file, all done in parallel. Re-running `tar_make()`
 only re-converts registers whose source files have changed or if the
 pipeline itself has been edited.
