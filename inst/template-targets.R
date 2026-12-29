@@ -5,7 +5,8 @@
 #
 # 1. Set `sas_paths` and `output_dir` under "Configuration" below.
 # 2. From this directory, run `targets::tar_make()` in the Console to convert
-#    registers to Parquet.
+#    registers to Parquet. Use `targets::tar_make(reporter = "timestamp")` for
+#    printing timestamped progress.
 #
 # Note: The main benefit of targets is parallel conversion across workers.
 #
