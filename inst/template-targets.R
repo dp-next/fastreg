@@ -16,6 +16,12 @@
 #
 # For more information on targets, see https://books.ropensci.org/targets/
 
+# Stop early if any packages needed by the pipeline are missing.
+rlang::check_installed(
+  c("targets", "tarchetypes", "crew", "qs2", "quarto", "knitr", "svglite"),
+  reason = "to run the conversion pipeline. Install with `install.packages()`"
+)
+
 library(targets)
 library(tarchetypes)
 
