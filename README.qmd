@@ -94,7 +94,9 @@ register) as a DuckDB table:
 fastreg::read_register("bef")
 ```
 
-See `vignette("fastreg")` for a complete guide.
+See `vignette("fastreg")` for a complete guide and
+`vignette("background")` for why fastreg uses Parquet, why it partitions
+the output by year, and how SAS file names determine where it's saved.
 
 ## Getting help
 
