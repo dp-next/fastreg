@@ -8,7 +8,11 @@
 #    registers to Parquet. Use `targets::tar_make(reporter = "timestamp")` for
 #    printing timestamped progress.
 #
-# Note: The main benefit of targets is parallel conversion across workers.
+# Note: The main benefit of targets is parallel conversion across workers. Each
+# worker holds a chunk of rows in memory, so registers with many columns or long
+# strings can use a lot of memory. To reduce memory usage, lower `workers` or
+# add a smaller `chunk_size` (default: 10 million rows) to the `convert()` call
+# in the `conversion_log` target below.
 #
 # For more information on targets, see https://books.ropensci.org/targets/
 
