@@ -20,11 +20,11 @@ providing functionality to convert the SAS register files (`.sas7bdat`)
 into [Parquet](https://parquet.apache.org/) and read the resulting
 Parquet files. A *register* in this context refers to a collection of
 related data files that belong to the same dataset, typically with
-yearly snapshots (e.g., `bef2020.sas7bdat`,`bef2021.sas7bdat`).
+yearly snapshots (e.g., `bef2020.sas7bdat` and `bef2021.sas7bdat`).
 
 ::: callout-note
 We use package prefixes (`fastreg::`) throughout the documentation
-rather than `library()` calls, to make the package origin of each
+rather than `library()` calls to make the package origin of each
 function explicit and avoid naming conflicts.
 :::
 
@@ -121,13 +121,13 @@ year-partitioned Parquet format:
 
 ```{r convert-file}
 fastreg::convert(
-  path = sas_paths[1],
+  path = sas_paths[2],
   output_dir = workdata_dir
 )
 ```
 
 `convert()` reads files in chunks (to be able to handle
-larger-than-memory data) with a default of reading 1 million rows,
+larger-than-memory data) with a default of reading 10 million rows,
 extracts 4-digit years from filenames for partitioning, and lowercases
 column names. See `?convert` for more details.
 
@@ -145,7 +145,8 @@ If you're handling very large SAS files, please refer to the
 :::
 
 Even though this only converts a single file, the output is partitioned
-by the year extracted from the file name as seen below:
+by the year extracted from the file name as seen below (in the
+`parquet-registers` directory):
 
 ```{r output-tree-file}
 #| echo: false
@@ -334,5 +335,5 @@ arrow::open_dataset(large_csv_path, format = "csv") |>
 ```
 
 To follow the default Parquet partitioning name, use
-`"year=__HIVE_DEFAULT_PARTIION__"` if the file doesn't contain a year in
-the name.
+`"year=__HIVE_DEFAULT_PARTITION__"` if the file doesn't contain a year
+in the name.
