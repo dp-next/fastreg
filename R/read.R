@@ -8,11 +8,16 @@
 #' this function doesn't work, use [read_parquet_dataset()] or
 #' [read_parquet_file()] instead.
 #'
+#' Data is never loaded into memory automatically. If you need it in memory
+#' after filtering and selecting what you need, e.g., to use `nrow()`, `$`, or
+#' other operations that DuckDB doesn't support, load it with
+#' [dplyr::collect()]. Otherwise, these will give an error, since the data is a
+#' "stingy" duckplyr data frame.
+#'
 #' @param name Name of the Parquet dataset (i.e, the register name). See a list of available datasets with
 #'   [list_parquet_datasets()].
 #'
 #' @returns A DuckDB table.
-#'
 #' @export
 read_register <- function(
   name
@@ -47,7 +52,7 @@ read_register <- function(
 #' @rdname read_parquet
 #' @param path Path to a directory with the Parquet files within or a path to a
 #'   Parquet file.
-#' @inherit read_register return
+#' @inherit read_register return details
 NULL
 
 #' @describeIn read_parquet Reads a Parquet partitioned directory.
@@ -58,7 +63,7 @@ read_parquet_dataset <- function(path) {
   assert_directory_not_empty(path)
   path |>
     duckplyr::read_parquet_duckdb(
-      prudence = "thrifty",
+      prudence = "stingy",
       options = list(
         union_by_name = TRUE,
         hive_partitioning = TRUE
@@ -74,7 +79,7 @@ read_parquet_file <- function(path) {
   assert_is_parquet(path)
   path |>
     duckplyr::read_parquet_duckdb(
-      prudence = "thrifty"
+      prudence = "stingy"
     )
 }
 
