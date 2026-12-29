@@ -178,17 +178,17 @@ get_year_from_filename <- function(path) {
     as.integer()
 }
 
-#' Create UUID for partition part
+#' Create UUID for a partition part
 #'
-#' We're using shortened UUIDs instead of integers to avoid collisions when
+#' We're using full length UUIDs instead of integers to avoid collisions when
 #' converting registers in parallel.
 #'
-#' @returns A 6-character UUID string.
+#' @returns A UUID string (36 characters).
 #'
 #' @keywords internal
 #' @noRd
 create_part_uuid <- function() {
-  stringr::str_sub(uuid::UUIDgenerate(), start = 1, end = 6)
+  uuid::UUIDgenerate()
 }
 
 #' Create a consistent Arrow schema from a data frame

@@ -55,7 +55,10 @@ test_that("convert() creates parts with expected naming pattern", {
     recurse = TRUE,
     type = "file"
   ))
-  expect_true(all(stringr::str_detect(actual, "^part-[a-f0-9]{6}\\.parquet$")))
+  expect_true(all(stringr::str_detect(
+    actual,
+    "^part-[a-f0-9-]{36}\\.parquet$"
+  )))
 })
 
 test_that("convert() errors with incorrect input parameters", {
