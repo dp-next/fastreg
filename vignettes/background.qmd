@@ -21,7 +21,7 @@ formats like CSV), Parquet offers:
   disk space, especially for large datasets.
 - **Faster queries**: The columnar layout speeds up analytical queries
   that only need a subset of columns.
-- **Wide tool support**: Parquet is supported across data processing
+- **Broader tool support**: Parquet is supported across data processing
   frameworks in [R](https://www.r-project.org/),
   [Python](https://www.python.org/), and beyond, making it easy to
   integrate into modern workflows.
