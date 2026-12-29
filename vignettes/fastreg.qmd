@@ -320,11 +320,10 @@ fastreg currently handles this by stopping the conversion after
 You can get around this by handling the original SAS file in two ways:
 
 1. Split the large SAS file into two. Name them something like
-   `<register_name>01.sas7bdat`,`<register_name>02.sas7bdat`, etc.
-   (avoid extra `_` as they are kept as a part of the name of the
-   partitioned Parquet register). If you use the `_targets.R` pipeline,
-   add the paths of these files in the `sas_paths` (see section on
-   converting multiple registers in parallel above).
+   `<register_name>01.sas7bdat`,`<register_name>02.sas7bdat`, etc. If
+   you use the `_targets.R` pipeline, add the paths of these files in
+   the `sas_paths` (see section on converting multiple registers in
+   parallel above).
 
 2. Convert the large SAS file to another format, e.g., `.csv`, and
    convert it separately, as shown in the code block below. You can

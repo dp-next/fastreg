@@ -243,7 +243,8 @@ column_names_to_lower <- function(data) {
 
 #' Get the register names from file paths
 #'
-#' Removes all non-letters from the file names in `path`.
+#' Removes everything except letters and underscores from the file names in
+#' `path`, as well as any trailing underscores.
 #'
 #' @param path One or more file paths.
 #'
@@ -257,6 +258,8 @@ get_register_names <- function(path) {
     fs::path_ext_remove() |>
     # Remove everything that's not a letter except underscores.
     stringr::str_remove_all("[^[:alpha:]_]") |>
+    # Remove trailing underscores left by suffixes (e.g., `bef1999_1`).
+    stringr::str_remove("_+$") |>
     stringr::str_to_lower()
 }
 
