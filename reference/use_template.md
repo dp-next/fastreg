@@ -28,7 +28,7 @@ The path to the created `_targets.R` file, invisibly.
 
 ``` r
 use_template(path = fs::path_temp(""))
-#> ✔ Created /tmp/RtmpdUJ1Ie/_targets.R
-#> ✔ Created /tmp/RtmpdUJ1Ie/_targets.R
+#> ✔ Created /tmp/Rtmp2kaMIQ/_targets.R
+#> ✔ Created /tmp/Rtmp2kaMIQ/_targets.R
 #> ℹ Edit the `config` section to set your paths.
 ```
