@@ -131,7 +131,7 @@ single SAS file to a year-partitioned Parquet format:
 
 ```{r convert-file}
 fastreg::convert(
-  path = sas_paths[1],
+  path = sas_paths[2],
   output_dir = workdata_dir
 )
 ```
@@ -155,7 +155,8 @@ If you're handling very large SAS files, please refer to the
 :::
 
 Even though this only converts a single file, the output is partitioned
-by the year extracted from the file name as seen below:
+by the year extracted from the file name as seen below (in the
+`parquet-registers` directory):
 
 ```{r output-tree-file}
 #| echo: false
