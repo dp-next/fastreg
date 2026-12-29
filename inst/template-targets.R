@@ -4,7 +4,7 @@
 # Setup:
 #
 # 1. Set `sas_paths` and `output_dir` under "Configuration" below.
-# 2. Run `targets::tar_make()` (in the same directory) to convert
+# 2. From this directory, run `targets::tar_make()` in the Console to convert
 #    registers to Parquet.
 #
 # Note: The main benefit of targets is parallel conversion across workers.
