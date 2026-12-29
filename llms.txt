@@ -85,7 +85,10 @@ fastreg::read_register("bef")
 
 See
 [`vignette("fastreg")`](https://dp-next.github.io/fastreg/articles/fastreg.md)
-for a complete guide.
+for a complete guide and
+[`vignette("background")`](https://dp-next.github.io/fastreg/articles/background.md)
+for why fastreg uses Parquet, why it partitions the output by year, and
+how SAS file names determine where it’s saved.
 
 ## Getting help
 
