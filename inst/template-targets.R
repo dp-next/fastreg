@@ -34,9 +34,8 @@ config <- list(
 tar_option_set(
   packages = c("fs", "fastreg"),
   format = "qs",
-  # Set controller with max 10 workers run as local R processes, launching
-  # when there's work to do and exiting after 60 seconds if there's no task to
-  # run.
+  # Run up to 10 workers as local R processes, launched when needed and closed
+  # after 60 seconds idle.
   # NOTE: 10 workers might be too many for some systems.
   controller = crew::crew_controller_local(
     workers = 10,
@@ -45,9 +44,8 @@ tar_option_set(
   # Delegate data management to the parallel crew workers.
   storage = "worker",
   retrieval = "worker",
-
-  # Remove data from the R environment as soon as it's no longer needed. But
-  # computer memory is not freed until garbage collection is run.
+  # Drop data from the R environment as soon as it's no longer needed. The
+  # memory itself is only freed at garbage collection (see below).
   memory = "transient",
   # Run gc() every 10th active target, both locally and on each parallel worker.
   garbage_collection = 10
@@ -90,10 +88,9 @@ list(
     name = conversion_log,
     command = convert(path = sas_paths, output_dir = output_dir),
     pattern = map(sas_paths),
-    # mode = "always" is required because the target `output_dir` returns the
-    # same path string on every run. Otherwise, targets would consider this
-    # target up-to-date and skip it despite the output directory having been
-    # cleaned.
+    # Always run: `output_dir` returns the same path every time, so targets
+    # would otherwise skip this target even if the output directory had been
+    # emptied.
     cue = tar_cue(mode = "always")
   ),
   tar_quarto(
