@@ -14,21 +14,9 @@ yearly snapshots (e.g., `bef2020.sas7bdat` and `bef2021.sas7bdat`).
 > to make the package origin of each function explicit and avoid naming
 > conflicts.
 
-## Why Parquet?
-
-[Parquet](https://parquet.apache.org/) is a columnar storage file format
-optimised for analytical workloads. Compared to
-[SAS](https://fileinfo.com/extension/sas7bdat) files (and row-based
-formats like CSV), Parquet offers:
-
-- **Smaller file size**: Efficient compression significantly reduces
-  disk space, especially for large datasets.
-- **Faster queries**: The columnar layout speeds up analytical queries
-  that only need a subset of columns.
-- **Wide tool support**: Parquet is supported across data processing
-  frameworks in [R](https://www.r-project.org/),
-  [Python](https://www.python.org/), and beyond, making it easy to
-  integrate into modern workflows.
+For why fastreg uses Parquet and partitions by year, see [Background on
+the Parquet
+output](https://dp-next.github.io/fastreg/articles/background.md).
 
 ## Configuring paths
 
@@ -119,10 +107,14 @@ sas_paths <- registers_tbl |>
 ## Converting a single file
 
 Converting one file from SAS to Parquet in fastreg isn’t a simple change
-of file extension. We make use of Parquet’s Hive partitioning to
-organise the output by year, for easier querying and management. So the
-output Parquet file is written to a subdirectory named after the year
-extracted from the file name. Use the
+of file extension. The output is partitioned by year, and both the
+register name and the year are taken from the file name (e.g.,
+`bef2020.sas7bdat` -\> `bef/year=2020/`). Check that your files follow
+the [expected
+naming](https://dp-next.github.io/fastreg/articles/background.html#sec-file-names)
+before converting them.
+
+Use the
 [`convert()`](https://dp-next.github.io/fastreg/reference/convert.md)
 function to convert a single SAS file to a year-partitioned Parquet
 format:
@@ -137,7 +129,7 @@ fastreg::convert(
 #> # A tibble: 1 × 5
 #>   register_name input_path                        output_path row_count schema  
 #>   <chr>         <fs::path>                        <fs::path>      <int> <list>  
-#> 1 bef           …/rawdata/701020/bef1999.sas7bdat …a6.parquet      1000 <tibble>
+#> 1 bef           …/rawdata/701020/bef1999.sas7bdat …06.parquet      1000 <tibble>
 ```
 
 [`convert()`](https://dp-next.github.io/fastreg/reference/convert.md)
@@ -183,7 +175,7 @@ by the year extracted from the file name as seen below (in the
     #>         └── parquet-registers
     #>             └── bef
     #>                 └── year=1999
-    #>                     └── part-50d6d856-ce6a-499e-8d5d-3ea37eaa67a6.parquet
+    #>                     └── part-edeec82e-ba9a-46c7-beac-9d9963060f06.parquet
 
 ## Converting multiple registers in parallel
 
@@ -208,8 +200,8 @@ pipeline_dir <- fs::path(workdata_dir, "conversion_pipeline")
 fs::dir_create(pipeline_dir)
 
 fastreg::use_template(path = pipeline_dir)
-#> ✔ Created '/tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/conversion_pipeline/_targets.R'
-#> ✔ Created '/tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/conversion_pipeline/_targets.R'
+#> ✔ Created '/tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/conversion_pipeline/_targets.R'
+#> ✔ Created '/tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/conversion_pipeline/_targets.R'
 #> ℹ Edit the `config` section to set your paths.
 ```
 
@@ -265,21 +257,21 @@ temporary directory when rendered on the website):
 
 # For individual files
 fastreg::list_parquet_files()
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef/year=1999/part-1537a062-c04a-4968-ae8e-0d5a995e9c34.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef/year=1999/part-50d6d856-ce6a-499e-8d5d-3ea37eaa67a6.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef/year=1999/part-a609d1d4-a005-423b-aa4f-22a0428385b5.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef/year=2020/part-422a35a9-4ae6-45a0-90f0-676a99984825.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef/year=2021/part-b16e10e1-eab6-4ed9-9a5e-e06e7b704dc5.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef/year=__HIVE_DEFAULT_PARTITION__/part-c0437676-77de-4a12-89d0-22498ecbffe6.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/lmdb/year=1999/part-12b38dd5-4f88-4d12-a30e-02f5a226c68d.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/lmdb/year=1999/part-81aaf2d4-968a-46c1-ac55-3e3988ca7bda.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/lmdb/year=2020/part-a9bb6b55-e866-4116-b126-32d1e2f4f1b4.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/lmdb/year=2021/part-8c65237a-97da-4784-bea1-c7ec3bd25d19.parquet
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/lmdb/year=__HIVE_DEFAULT_PARTITION__/part-d8cacfc5-f9c9-484b-9bd5-682cd18d3bf0.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef/year=1999/part-1fa428dc-70e7-480a-8e47-7a4a29eff60a.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef/year=1999/part-66c7871c-02bf-408f-a61a-4fbcee2bf12f.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef/year=1999/part-edeec82e-ba9a-46c7-beac-9d9963060f06.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef/year=2020/part-6b503e29-a778-4864-a5e3-564a3f0ce95d.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef/year=2021/part-7a9358d4-c949-4f38-95e2-ebdcba259444.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef/year=__HIVE_DEFAULT_PARTITION__/part-ed1a6e29-7b16-42ed-996c-94c2eac64c28.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/lmdb/year=1999/part-4ea2ebfc-52e4-4932-9952-cc8d49f67898.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/lmdb/year=1999/part-d362005d-f2b3-4330-81cc-ce3faf9e485f.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/lmdb/year=2020/part-13bf32a6-3496-47b7-b97f-01a76627cd0c.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/lmdb/year=2021/part-ca265e69-ed67-4be0-9354-a806d76e43ff.parquet
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/lmdb/year=__HIVE_DEFAULT_PARTITION__/part-9f88a7bc-e67f-4a89-ae3a-74d44eb7b5b7.parquet
 # For datasets (registers with all years).
 fastreg::list_parquet_datasets()
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/bef
-#> /tmp/RtmpP0rMxk/E/workdata/701020/parquet-registers/lmdb
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/bef
+#> /tmp/Rtmp4URRLC/E/workdata/701020/parquet-registers/lmdb
 ```
 
 ## Reading a Parquet register
@@ -305,7 +297,7 @@ functions to read from a specific directory or file path.
 
 bef <- fastreg::read_register("bef")
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpP0rMxk/duckdb
+#> ℹ /tmp/Rtmp4URRLC/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -316,16 +308,16 @@ bef
 #> # A duckplyr data frame: 5 variables
 #>     koen pnr          foed_dato  source_file                                year
 #>    <dbl> <chr>        <date>     <chr>                                     <dbl>
-#>  1     1 108684730664 1932-01-12 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  2     2 982144017357 2007-07-16 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  3     1 672580814975 1980-08-05 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  4     2 439008110445 2009-06-28 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  5     1 489714666740 2017-02-25 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  6     1 155331797020 1973-03-30 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  7     1 777951655096 1934-10-22 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  8     1 167007504860 2001-03-18 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  9     2 132473802596 1953-09-01 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#> 10     1 876820784981 1931-08-17 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
+#>  1     1 108684730664 1932-01-12 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  2     2 982144017357 2007-07-16 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  3     1 672580814975 1980-08-05 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  4     2 439008110445 2009-06-28 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  5     1 489714666740 2017-02-25 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  6     1 155331797020 1973-03-30 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  7     1 777951655096 1934-10-22 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  8     1 167007504860 2001-03-18 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  9     2 132473802596 1953-09-01 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#> 10     1 876820784981 1931-08-17 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
 #> # ℹ more rows
 ```
 
@@ -341,16 +333,16 @@ fastreg::list_parquet_datasets()[1] |>
 #> # A duckplyr data frame: 5 variables
 #>     koen pnr          foed_dato  source_file                                year
 #>    <dbl> <chr>        <date>     <chr>                                     <dbl>
-#>  1     1 108684730664 1932-01-12 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  2     2 982144017357 2007-07-16 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  3     1 672580814975 1980-08-05 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  4     2 439008110445 2009-06-28 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  5     1 489714666740 2017-02-25 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  6     1 155331797020 1973-03-30 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  7     1 777951655096 1934-10-22 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  8     1 167007504860 2001-03-18 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  9     2 132473802596 1953-09-01 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#> 10     1 876820784981 1931-08-17 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
+#>  1     1 108684730664 1932-01-12 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  2     2 982144017357 2007-07-16 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  3     1 672580814975 1980-08-05 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  4     2 439008110445 2009-06-28 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  5     1 489714666740 2017-02-25 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  6     1 155331797020 1973-03-30 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  7     1 777951655096 1934-10-22 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  8     1 167007504860 2001-03-18 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  9     2 132473802596 1953-09-01 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#> 10     1 876820784981 1931-08-17 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
 #> # ℹ more rows
 
 # Or a single file
@@ -359,16 +351,16 @@ fastreg::list_parquet_files()[1] |>
 #> # A duckplyr data frame: 5 variables
 #>     koen pnr          foed_dato  source_file                                year
 #>    <dbl> <chr>        <date>     <chr>                                     <dbl>
-#>  1     1 108684730664 1932-01-12 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  2     2 982144017357 2007-07-16 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  3     1 672580814975 1980-08-05 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  4     2 439008110445 2009-06-28 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  5     1 489714666740 2017-02-25 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  6     1 155331797020 1973-03-30 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  7     1 777951655096 1934-10-22 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  8     1 167007504860 2001-03-18 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  9     2 132473802596 1953-09-01 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#> 10     1 876820784981 1931-08-17 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
+#>  1     1 108684730664 1932-01-12 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  2     2 982144017357 2007-07-16 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  3     1 672580814975 1980-08-05 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  4     2 439008110445 2009-06-28 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  5     1 489714666740 2017-02-25 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  6     1 155331797020 1973-03-30 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  7     1 777951655096 1934-10-22 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  8     1 167007504860 2001-03-18 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  9     2 132473802596 1953-09-01 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#> 10     1 876820784981 1931-08-17 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
 #> # ℹ more rows
 ```
 
@@ -383,16 +375,16 @@ bef |>
 #> # A duckplyr data frame: 5 variables
 #>     koen pnr          foed_dato  source_file                                year
 #>    <dbl> <chr>        <date>     <chr>                                     <dbl>
-#>  1     2 982144017357 2007-07-16 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  2     2 439008110445 2009-06-28 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  3     2 132473802596 1953-09-01 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  4     2 702393367207 1960-06-05 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  5     2 398008617406 2006-11-18 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  6     2 829139228682 1976-04-20 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  7     2 726574711240 1914-05-21 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  8     2 951923478371 1909-09-10 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#>  9     2 461910296075 1933-07-18 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
-#> 10     2 618760652262 1940-10-23 /tmp/RtmpP0rMxk/E/rawdata/701020/bef1999…  1999
+#>  1     2 982144017357 2007-07-16 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  2     2 439008110445 2009-06-28 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  3     2 132473802596 1953-09-01 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  4     2 702393367207 1960-06-05 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  5     2 398008617406 2006-11-18 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  6     2 829139228682 1976-04-20 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  7     2 726574711240 1914-05-21 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  8     2 951923478371 1909-09-10 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#>  9     2 461910296075 1933-07-18 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
+#> 10     2 618760652262 1940-10-23 /tmp/Rtmp4URRLC/E/rawdata/701020/bef1999…  1999
 #> # ℹ more rows
 ```
 
