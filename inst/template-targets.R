@@ -60,7 +60,7 @@ list(
   ),
 
   # Stop the pipeline if the output directory isn't empty to avoid duplicating
-  # data from a previous conversion. Create it, if it doesn't exist.
+  # data from a previous conversion. Create it if it doesn't exist.
   tar_target(
     name = output_dir,
     command = {
