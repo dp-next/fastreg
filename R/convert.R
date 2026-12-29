@@ -93,6 +93,12 @@ convert <- function(
 
     part <- create_part_uuid()
 
+    # Free the previous chunk before reading the next chunk, as an attempt to
+    # reduce memory usage between chunks when converting large SAS files. The
+    # targets pipeline only runs `gc()` between files, not between chunks.
+    rm(chunk)
+    gc()
+
     chunk <- read_sas_chunk(path, skip, chunk_size)
   }
 
