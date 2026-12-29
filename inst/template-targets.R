@@ -93,6 +93,7 @@ list(
     # emptied.
     cue = tar_cue(mode = "always")
   ),
+  # Render the conversion log to a timestamped PDF.
   tar_quarto(
     name = log,
     path = "conversion-log.qmd",
