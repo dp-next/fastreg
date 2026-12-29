@@ -16,6 +16,12 @@ individual release will not have many changes within it. Below is a list
 of the releases we've made so far, along with what was changed within
 each release.
 
+## 0.16.3 (2026-12-29)
+
+### Refactor
+
+- format row counts with thousands separators in log (#403)
+
 ## 0.16.2 (2026-12-29)
 
 ### Fix
