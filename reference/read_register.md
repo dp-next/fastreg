@@ -29,3 +29,13 @@ read_register(name)
 ## Value
 
 A DuckDB table.
+
+## Details
+
+Data is never loaded into memory automatically. If you need it in memory
+after filtering and selecting what you need, e.g., to use
+[`nrow()`](https://rdrr.io/r/base/nrow.html), `$`, or other operations
+that DuckDB doesn't support, load it with
+[`dplyr::collect()`](https://dplyr.tidyverse.org/reference/compute.html).
+Otherwise, these will give an error, since the data is a "stingy"
+duckplyr data frame.

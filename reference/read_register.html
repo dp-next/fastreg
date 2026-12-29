@@ -19,7 +19,7 @@ read_parquet_file() instead."><meta property="og:image" content="https://dp-next
 
     <a class="navbar-brand me-2" href="../index.html">fastreg</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,6 +76,14 @@ this function doesn't work, use <code><a href="read_parquet.html">read_parquet_d
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A DuckDB table.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Data is never loaded into memory automatically. If you need it in memory
+after filtering and selecting what you need, e.g., to use <code><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow()</a></code>, <code>$</code>, or
+other operations that DuckDB doesn't support, load it with
+<code><a href="https://dplyr.tidyverse.org/reference/compute.html" class="external-link">dplyr::collect()</a></code>. Otherwise, these will give an error, since the data is a
+"stingy" duckplyr data frame.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
