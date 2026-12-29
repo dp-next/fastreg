@@ -33,5 +33,5 @@ print_log_row_count(conversion_log)
 #> 
 #> |Input (.sas7bdat)                              |Output (.parquet)                                  | Row count|
 #> |:----------------------------------------------|:--------------------------------------------------|---------:|
-#> |../../../../_temp/Library/fastreg/extdata/test |...est/year=__HIVE_DEFAULT_PARTITION__/part-ee5b45 |      1000|
+#> |../../../../_temp/Library/fastreg/extdata/test |...est/year=__HIVE_DEFAULT_PARTITION__/part-6fea60 |      1000|
 ```
