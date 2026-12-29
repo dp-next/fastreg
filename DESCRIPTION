@@ -51,7 +51,8 @@ Suggests:
     tidyselect,
     withr,
     tarchetypes,
-    duckdb (>= 1.5.4)
+    duckdb (>= 1.5.4),
+    svglite
 VignetteBuilder:
     quarto
 Encoding: UTF-8
