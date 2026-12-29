@@ -8,11 +8,11 @@
 #' this function doesn't work, use [read_parquet_dataset()] or
 #' [read_parquet_file()] instead.
 #'
-#' Data is never loaded into memory automatically (it uses the duckplyr
-#' prudence level `"stingy"`). Use [dplyr::collect()] to explicitly load the
-#' data into memory, ideally after filtering and selecting what you need. Until
-#' then, accessing the data directly (e.g., with `nrow()`) or using operations
-#' that DuckDB doesn't support will give an error.
+#' Data is never loaded into memory automatically. If you need it in memory
+#' after filtering and selecting what you need, e.g., to use `nrow()`, `$`, or
+#' other operations that DuckDB doesn't support, load it with
+#' [dplyr::collect()]. Otherwise, these will give an error, since the data is a
+#' "stingy" duckplyr data frame.
 #'
 #' @param name Name of the Parquet dataset (i.e, the register name). See a list of available datasets with
 #'   [list_parquet_datasets()].
